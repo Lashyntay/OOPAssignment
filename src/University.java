@@ -4,7 +4,7 @@ public class University {
 
     public University(int capacity) {
         if (capacity <= 0) {
-            throw new IllegalArgumentException("Capacity must positive");
+            throw new IllegalArgumentException("Capacity must be positive");
 
         }
 
@@ -16,7 +16,12 @@ public class University {
         if (course== null){
         throw new IllegalArgumentException("Cannot add null course");
         }
-        if (courseCount == courses.length) {
+
+        if (searchCourse(course.getId()) != null) {
+            return false;
+        }
+
+        if (courseCount >= courses.length) {
         return false;}
 
         courses[courseCount] = course;
@@ -70,5 +75,20 @@ public class University {
         }
 
         return total / courseCount;
+    }
+
+    public double averageCredits() {
+        if (courseCount == 0) {
+            return 0;
+        }
+        double total = 0;
+        for (int i = 0; i<courseCount; i++) {
+            total += courses[i] .getCredits();
+        }
+        return total / courseCount;
+    }
+
+    public int getCourseCount() {
+        return courseCount;
     }
 }
