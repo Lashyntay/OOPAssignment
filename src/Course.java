@@ -86,8 +86,7 @@ public class Course {
     }
 
     public void setMaxStudents(int maxStudents) {
-        if (maxStudents <= 0 ||
-                maxStudents < enrolledStudents) {
+        if (maxStudents <= 0 || maxStudents < enrolledStudents) {
 
             throw new IllegalArgumentException(
                     "Invalid maximum students"
